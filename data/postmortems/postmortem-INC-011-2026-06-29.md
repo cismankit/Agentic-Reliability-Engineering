@@ -1,0 +1,84 @@
+# Postmortem: Error patterns in log: connection_timeout, http_5xx
+
+**Date:** 2026-06-29  
+**Severity:** warning  
+**Service:** demo-api  
+**Incident ID:** INC-011  
+
+## Summary
+
+Error patterns in log: connection_timeout, http_5xx
+
+## Timeline
+
+- **2026-06-27T17:04:38** `observe` postmortem_draft observe
+- **2026-06-27T17:04:38** `observe` postmortem_draft observe
+- **2026-06-27T17:04:38** `decide` postmortem_draft decide — outcome=has_history
+- **2026-06-27T17:04:38** `act` postmortem_draft act
+- **2026-06-27T17:04:38** `act` postmortem_draft act — Postmortem saved to data/postmortems/.
+Review: Summary, Time
+- **2026-06-27T17:04:38** `verify` postmortem_draft verify — exit 0 (expected 0)
+- **2026-06-27T17:04:38** `workflow_end` postmortem_draft 
+- **2026-06-27T17:04:39** `watch_tick` ops_watch 
+- **2026-06-27T17:13:33** `workflow_start` log_scan 
+- **2026-06-27T17:13:33** `observe` log_scan observe
+- **2026-06-27T17:13:33** `decide` log_scan decide — outcome=errors_found
+- **2026-06-27T17:13:33** `suggest` log_scan act
+- **2026-06-27T17:13:33** `verify` log_scan verify — exit 0 (expected 0)
+- **2026-06-27T17:13:33** `workflow_end` log_scan 
+- **2026-06-27T17:13:34** `watch_tick` ops_watch 
+- **2026-06-27T17:13:34** `watch_tick` ops_watch 
+- **2026-06-27T17:29:21** `workflow_start` log_scan 
+- **2026-06-27T17:29:21** `observe` log_scan observe
+- **2026-06-27T17:29:21** `decide` log_scan decide — outcome=errors_found
+- **2026-06-27T17:29:21** `suggest` log_scan act
+- **2026-06-27T17:29:21** `verify` log_scan verify — exit 0 (expected 0)
+- **2026-06-27T17:29:21** `workflow_end` log_scan 
+- **2026-06-27T17:29:22** `watch_tick` ops_watch 
+- **2026-06-27T17:29:22** `watch_tick` ops_watch 
+- **2026-06-29T03:47:13** `workflow_start` log_scan 
+- **2026-06-29T03:47:13** `observe` log_scan observe
+- **2026-06-29T03:47:13** `decide` log_scan decide — outcome=errors_found
+- **2026-06-29T03:47:13** `suggest` log_scan act
+- **2026-06-29T03:47:13** `verify` log_scan verify — exit 0 (expected 0)
+- **2026-06-29T03:47:13** `workflow_end` log_scan 
+- **2026-06-29T03:47:14** `workflow_start` log_scan 
+- **2026-06-29T03:47:14** `observe` log_scan observe
+- **2026-06-29T03:47:14** `decide` log_scan decide — outcome=errors_found
+- **2026-06-29T03:47:14** `suggest` log_scan act
+- **2026-06-29T03:47:14** `verify` log_scan verify — exit 0 (expected 0)
+- **2026-06-29T03:47:14** `workflow_end` log_scan 
+- **2026-06-29T03:47:15** `watch_tick` ops_watch 
+- **2026-06-29T03:47:15** `watch_tick` ops_watch 
+- **2026-06-29T03:47:40** `workflow_start` log_scan 
+- **2026-06-29T03:47:40** `observe` log_scan observe
+- **2026-06-29T03:47:40** `decide` log_scan decide — outcome=errors_found
+- **2026-06-29T03:47:40** `suggest` log_scan act
+- **2026-06-29T03:47:40** `verify` log_scan verify — exit 0 (expected 0)
+- **2026-06-29T03:47:40** `workflow_end` log_scan 
+- **2026-06-29T03:47:41** `workflow_start` log_scan 
+- **2026-06-29T03:47:41** `observe` log_scan observe
+- **2026-06-29T03:47:41** `decide` log_scan decide — outcome=errors_found
+- **2026-06-29T03:47:41** `suggest` log_scan act
+- **2026-06-29T03:47:41** `verify` log_scan verify — exit 0 (expected 0)
+- **2026-06-29T03:47:41** `workflow_end` log_scan 
+
+## Root Cause
+
+_(5-whys analysis — fill in during review)_
+
+1. What happened?
+2. Why did it happen?
+3. Why was it not caught earlier?
+
+## Action Items
+
+| Owner | Action | Due |
+|-------|--------|-----|
+| platform-team | Add runbook step for recurrence | TBD |
+| platform-team | Improve alert threshold tuning | TBD |
+
+## Lessons Learned
+
+- Audit log captured workflow steps for replay.
+- Autonomy gates prevented unapproved destructive actions.

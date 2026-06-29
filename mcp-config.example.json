@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "are": {
+      "command": "python",
+      "args": ["-m", "are.mcp_server"],
+      "cwd": "/absolute/path/to/Agentic-Realiability-Engineering (ARE)"
+    }
+  }
+}

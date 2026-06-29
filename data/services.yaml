@@ -1,0 +1,19 @@
+services:
+  - id: demo-api
+    name: Demo API
+    health_url: http://localhost:8765/health
+    owner: platform-team
+    slo_target_pct: 99.9
+    error_budget_remaining_pct: 4.2
+    tags:
+      - demo
+      - local
+  - id: demo-worker
+    name: Demo Worker
+    health_url: http://localhost:8765/health
+    owner: platform-team
+    slo_target_pct: 99.5
+    error_budget_remaining_pct: 15.0
+    tags:
+      - demo
+      - background

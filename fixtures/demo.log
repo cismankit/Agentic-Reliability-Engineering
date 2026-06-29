@@ -1,0 +1,7 @@
+2026-06-26T10:00:01Z INFO  request handled path=/api/users id=42 latency_ms=45
+2026-06-26T10:00:02Z INFO  request handled path=/api/orders id=7 latency_ms=120
+2026-06-26T10:00:05Z ERROR ConnectionTimeout upstream=payments timeout waiting 30s
+2026-06-26T10:00:06Z WARN  retry attempt=1 endpoint=payments
+2026-06-26T10:00:08Z ERROR HTTP/1.1 503 Service Unavailable upstream=payments
+2026-06-26T10:00:10Z INFO  circuit breaker OPEN service=payments
+2026-06-26T10:00:15Z INFO  request handled path=/health latency_ms=2

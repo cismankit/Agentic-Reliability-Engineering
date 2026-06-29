@@ -1,0 +1,42 @@
+id: slo_burn
+name: SLO Burn Rate
+activity: error_budget
+autonomy: act-with-approval
+description: >
+  Read fixtures/metrics.json and decide if error budget is burning.
+  Swap fixtures/metrics.json for different scenarios.
+
+observe:
+  - id: slo_metrics
+    type: metric_file
+    path: fixtures/metrics.json
+
+decide:
+  - id: burn_eval
+    type: metric_burn
+    source: slo_metrics
+    burn_threshold: 2.0
+    budget_floor_pct: 10
+    burn_recommendation: "CRITICAL: 1h burn rate exceeds 2x. Freeze deploys and page on-call."
+    low_budget_recommendation: "WARNING: error budget below 10%. Slow release cadence."
+
+act:
+  - id: freeze_releases
+    type: suggest
+    when_outcome: budget_burning
+    message: "Policy action: freeze risky releases until burn rate normalizes."
+    destructive: false
+  - id: write_flag
+    type: write_file
+    when_outcome: budget_burning
+    path: fixtures/deploy/release_freeze.flag
+    content: "frozen\nreason=budget_burning\n"
+    destructive: true
+
+verify:
+  - id: burn_check
+    type: metric
+    file: fixtures/metrics.json
+    metric: burn_rate_1h
+    op: lte
+    threshold: 5.0

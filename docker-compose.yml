@@ -1,0 +1,31 @@
+services:
+  are-api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      ARE_API_KEY: ${ARE_API_KEY:-}
+      ARE_CORS_ORIGINS: ${ARE_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./fixtures:/app/fixtures
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_ARE_API_URL: ${NEXT_PUBLIC_ARE_API_URL:-http://localhost:8080}
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_ARE_API_URL: ${NEXT_PUBLIC_ARE_API_URL:-http://are-api:8080}
+      ARE_API_KEY: ${ARE_API_KEY:-}
+    depends_on:
+      are-api:
+        condition: service_healthy

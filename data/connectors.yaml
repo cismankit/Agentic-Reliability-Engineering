@@ -1,0 +1,29 @@
+# ARE connector configuration
+# Connectors receive platform events: incident.created, incident.resolved,
+# alert.fired, workflow.completed
+
+connectors:
+  - id: webhook-default
+    kind: webhook
+    enabled: true
+    # url: https://your-endpoint.example/hooks/are  # or set WEBHOOK_URL env
+    events:
+      - incident.created
+      - incident.resolved
+      - alert.fired
+      - workflow.completed
+    timeout: 5
+
+  - id: slack-default
+    kind: slack
+    enabled: true
+    # url from SLACK_WEBHOOK_URL env
+
+  - id: github-default
+    kind: github_status
+    enabled: false
+    # Requires GITHUB_TOKEN, GITHUB_REPO, GITHUB_SHA env vars
+
+  - id: health-probe
+    kind: health_probe
+    enabled: true

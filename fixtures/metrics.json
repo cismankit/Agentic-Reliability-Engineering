@@ -1,0 +1,8 @@
+{
+  "slo_target_pct": 99.9,
+  "error_budget_remaining_pct": 4.2,
+  "burn_rate_1h": 3.5,
+  "burn_rate_6h": 1.8,
+  "error_rate_pct": 0.45,
+  "window": "1h"
+}

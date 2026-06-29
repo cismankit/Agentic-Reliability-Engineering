@@ -1,0 +1,48 @@
+id: incident_triage
+name: Incident Triage
+activity: incident_response
+autonomy: act-with-approval
+description: >
+  Evaluate platform alerts, classify severity, create incident, and suggest runbook.
+
+observe:
+  - id: health_probe
+    type: shell
+    command: "curl -s -o /dev/null -w '%{http_code}' http://localhost:8765/health || echo '000'"
+  - id: active_alerts
+    type: alerts
+  - id: recent_errors
+    type: file_read
+    path: fixtures/demo.log
+
+decide:
+  - id: triage
+    type: alert_triage
+    source: active_alerts
+    alert_recommendation: "Active alert detected — create incident and run suggested runbook."
+
+act:
+  - id: create_incident
+    type: incident_create
+    when_outcome: alert_fired
+    service: demo-api
+    destructive: false
+  - id: create_incident_down
+    type: incident_create
+    when_outcome: service_down
+    title: "Service down — demo-api health check failed"
+    severity: critical
+    service: demo-api
+    runbook: health_check
+    destructive: false
+  - id: comms_template
+    type: suggest
+    when_outcome: alert_fired
+    message: "Post to #incidents: investigating alert, runbook {suggested_runbook}."
+    destructive: false
+
+verify:
+  - id: incidents_store
+    type: shell
+    command: "test -f data/incidents.json"
+    expect_exit: 0

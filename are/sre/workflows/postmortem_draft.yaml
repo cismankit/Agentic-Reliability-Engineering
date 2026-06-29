@@ -1,0 +1,45 @@
+id: postmortem_draft
+name: Postmortem Draft
+activity: postmortem
+autonomy: act-with-approval
+description: Draft a blameless postmortem from audit log and open incidents.
+
+observe:
+  - id: audit_tail
+    type: shell
+    command: "tail -n 20 logs/are_audit.jsonl 2>/dev/null || echo '(no audit log yet)'"
+  - id: open_incidents
+    type: incidents
+    status: open
+
+decide:
+  - id: draft_ready
+    type: rules
+    source: audit_tail
+    field: stdout
+    rules:
+      - match: "workflow_start"
+        outcome: has_history
+        severity: info
+        recommendation: "Enough audit data to draft timeline section."
+      - match: "*"
+        outcome: no_history
+        severity: info
+        recommendation: "Run SRE workflows first to populate audit log."
+
+act:
+  - id: write_postmortem
+    type: postmortem
+    destructive: false
+  - id: outline
+    type: suggest
+    message: |
+      Postmortem saved to data/postmortems/.
+      Review: Summary, Timeline, Root cause (5-whys), Action items.
+    destructive: false
+
+verify:
+  - id: postmortems_dir
+    type: shell
+    command: "test -d data/postmortems"
+    expect_exit: 0

@@ -1,0 +1,44 @@
+id: deploy_verify
+name: Deploy Verify
+activity: change_release
+autonomy: act-with-approval
+description: >
+  Simulate deploy (bump version file), run health probe and smoke tests.
+
+observe:
+  - id: pre_deploy
+    type: deploy_version
+
+decide:
+  - id: proceed
+    type: rules
+    source: pre_deploy
+    field: version
+    rules:
+      - match: "*"
+        outcome: deploy_ready
+        severity: info
+        recommendation: "Deploy new version and run smoke tests before promoting."
+
+act:
+  - id: deploy
+    type: deploy
+    destructive: false
+  - id: smoke_hint
+    type: suggest
+    message: "Promote only if smoke tests pass and error rate is stable."
+    destructive: false
+
+verify:
+  - id: version_written
+    type: shell
+    command: "test -f fixtures/deploy/version.txt"
+    expect_exit: 0
+  - id: task_tests
+    type: pytest
+    path: task/
+  - id: health_optional
+    type: http
+    url: "http://localhost:8765/health"
+    expect_status: 200
+    optional: true

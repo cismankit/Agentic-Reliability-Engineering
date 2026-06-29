@@ -1,0 +1,36 @@
+id: log_scan
+name: Log Scan
+activity: incident_response
+autonomy: suggest
+description: Scan fixtures/demo.log for error patterns and suggest remediation.
+
+observe:
+  - id: app_log
+    type: file_read
+    path: fixtures/demo.log
+
+decide:
+  - id: error_patterns
+    type: log_patterns
+    source: app_log
+    patterns:
+      - name: connection_timeout
+        regex: "ConnectionTimeout|timeout waiting"
+      - name: oom
+        regex: "OutOfMemoryError|OOM"
+      - name: http_5xx
+        regex: "HTTP/1\\.1 5\\d\\d"
+    recommendation: "Review stack traces; check upstream dependency and memory limits."
+
+act:
+  - id: remediation_stub
+    type: suggest
+    when_outcome: errors_found
+    message: "Suggested: increase timeout, add circuit breaker, or scale memory."
+    destructive: false
+
+verify:
+  - id: log_exists
+    type: shell
+    command: "test -f fixtures/demo.log"
+    expect_exit: 0

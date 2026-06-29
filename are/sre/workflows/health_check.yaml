@@ -1,0 +1,41 @@
+id: health_check
+name: Health Check
+activity: monitoring
+autonomy: act-with-approval
+description: >
+  Probe registered demo-api health endpoint and verify HTTP 200.
+  Start the demo server first: python -m are sre demo-server
+
+observe:
+  - id: probe
+    type: shell
+    command: "curl -s -o /dev/null -w '%{http_code}' http://localhost:8765/health || echo '000'"
+
+decide:
+  - id: evaluate_health
+    type: rules
+    source: probe
+    field: stdout
+    rules:
+      - match: "200"
+        outcome: healthy
+        severity: info
+        recommendation: "Service is healthy. No action needed."
+      - match: "*"
+        outcome: unhealthy
+        severity: critical
+        recommendation: "Service unreachable or unhealthy. Start demo-server or check process."
+
+act:
+  - id: restart_hint
+    type: suggest
+    when_outcome: unhealthy
+    message: "Demo fix: run `python -m are sre demo-server` in another terminal."
+    destructive: false
+
+verify:
+  - id: http_ok
+    type: http
+    url: "http://localhost:8765/health"
+    expect_status: 200
+    optional: true

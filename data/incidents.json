@@ -1,0 +1,276 @@
+{
+  "incidents": [
+    {
+      "id": "INC-001",
+      "title": "CLI test incident",
+      "severity": "info",
+      "status": "resolved",
+      "service": "",
+      "description": "",
+      "runbook": "",
+      "created_at": "2026-06-27T17:04:21.213997+00:00",
+      "updated_at": "2026-06-27T17:04:21.283855+00:00",
+      "resolved_at": "2026-06-27T17:04:21.283855+00:00",
+      "alert_id": "",
+      "metadata": {}
+    },
+    {
+      "id": "INC-002",
+      "title": "Error patterns in log: connection_timeout, http_5xx",
+      "severity": "warning",
+      "status": "open",
+      "service": "demo-api",
+      "description": "Error patterns in log: connection_timeout, http_5xx",
+      "runbook": "log_scan",
+      "created_at": "2026-06-27T17:04:21.672439+00:00",
+      "updated_at": "2026-06-27T17:04:21.672439+00:00",
+      "resolved_at": null,
+      "alert_id": "ALT-ffaa94ac",
+      "metadata": {
+        "alert": {
+          "id": "ALT-ffaa94ac",
+          "rule": "log_errors",
+          "severity": "warning",
+          "message": "Error patterns in log: connection_timeout, http_5xx",
+          "service": "demo-api",
+          "fired_at": "2026-06-27T17:04:21.672406+00:00",
+          "metadata": {
+            "patterns": [
+              "connection_timeout",
+              "http_5xx"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "INC-003",
+      "title": "CLI test incident",
+      "severity": "info",
+      "status": "resolved",
+      "service": "",
+      "description": "",
+      "runbook": "",
+      "created_at": "2026-06-27T17:04:32.613692+00:00",
+      "updated_at": "2026-06-27T17:04:32.684596+00:00",
+      "resolved_at": "2026-06-27T17:04:32.684596+00:00",
+      "alert_id": "",
+      "metadata": {}
+    },
+    {
+      "id": "INC-004",
+      "title": "Error patterns in log: connection_timeout, http_5xx",
+      "severity": "warning",
+      "status": "open",
+      "service": "demo-api",
+      "description": "Error patterns in log: connection_timeout, http_5xx",
+      "runbook": "log_scan",
+      "created_at": "2026-06-27T17:04:33.050751+00:00",
+      "updated_at": "2026-06-27T17:04:33.050751+00:00",
+      "resolved_at": null,
+      "alert_id": "ALT-9b54c248",
+      "metadata": {
+        "alert": {
+          "id": "ALT-9b54c248",
+          "rule": "log_errors",
+          "severity": "warning",
+          "message": "Error patterns in log: connection_timeout, http_5xx",
+          "service": "demo-api",
+          "fired_at": "2026-06-27T17:04:33.050720+00:00",
+          "metadata": {
+            "patterns": [
+              "connection_timeout",
+              "http_5xx"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "INC-005",
+      "title": "1h burn rate 3.5x exceeds threshold (budget 4.2% remaining)",
+      "severity": "critical",
+      "status": "open",
+      "service": "demo-api",
+      "description": "Active alert detected \u2014 create incident and run suggested runbook.",
+      "runbook": "slo_burn",
+      "created_at": "2026-06-27T17:04:38.664079+00:00",
+      "updated_at": "2026-06-27T17:04:38.664079+00:00",
+      "resolved_at": null,
+      "alert_id": "ALT-5ba451d2",
+      "metadata": {}
+    },
+    {
+      "id": "INC-006",
+      "title": "CLI test incident",
+      "severity": "info",
+      "status": "resolved",
+      "service": "",
+      "description": "",
+      "runbook": "",
+      "created_at": "2026-06-27T17:13:34.159887+00:00",
+      "updated_at": "2026-06-27T17:13:34.230049+00:00",
+      "resolved_at": "2026-06-27T17:13:34.230049+00:00",
+      "alert_id": "",
+      "metadata": {}
+    },
+    {
+      "id": "INC-007",
+      "title": "Error patterns in log: connection_timeout, http_5xx",
+      "severity": "warning",
+      "status": "open",
+      "service": "demo-api",
+      "description": "Error patterns in log: connection_timeout, http_5xx",
+      "runbook": "log_scan",
+      "created_at": "2026-06-27T17:13:34.599861+00:00",
+      "updated_at": "2026-06-27T17:13:34.599861+00:00",
+      "resolved_at": null,
+      "alert_id": "ALT-c7a2f32a",
+      "metadata": {
+        "alert": {
+          "id": "ALT-c7a2f32a",
+          "rule": "log_errors",
+          "severity": "warning",
+          "message": "Error patterns in log: connection_timeout, http_5xx",
+          "service": "demo-api",
+          "fired_at": "2026-06-27T17:13:34.599814+00:00",
+          "metadata": {
+            "patterns": [
+              "connection_timeout",
+              "http_5xx"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "INC-008",
+      "title": "CLI test incident",
+      "severity": "info",
+      "status": "resolved",
+      "service": "",
+      "description": "",
+      "runbook": "",
+      "created_at": "2026-06-27T17:29:22.387789+00:00",
+      "updated_at": "2026-06-27T17:29:22.466168+00:00",
+      "resolved_at": "2026-06-27T17:29:22.466168+00:00",
+      "alert_id": "",
+      "metadata": {}
+    },
+    {
+      "id": "INC-009",
+      "title": "Error patterns in log: connection_timeout, http_5xx",
+      "severity": "warning",
+      "status": "open",
+      "service": "demo-api",
+      "description": "Error patterns in log: connection_timeout, http_5xx",
+      "runbook": "log_scan",
+      "created_at": "2026-06-27T17:29:22.896486+00:00",
+      "updated_at": "2026-06-27T17:29:22.896486+00:00",
+      "resolved_at": null,
+      "alert_id": "ALT-e6975bee",
+      "metadata": {
+        "alert": {
+          "id": "ALT-e6975bee",
+          "rule": "log_errors",
+          "severity": "warning",
+          "message": "Error patterns in log: connection_timeout, http_5xx",
+          "service": "demo-api",
+          "fired_at": "2026-06-27T17:29:22.896445+00:00",
+          "metadata": {
+            "patterns": [
+              "connection_timeout",
+              "http_5xx"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "INC-010",
+      "title": "CLI test incident",
+      "severity": "info",
+      "status": "resolved",
+      "service": "",
+      "description": "",
+      "runbook": "",
+      "created_at": "2026-06-29T03:47:15.073997+00:00",
+      "updated_at": "2026-06-29T03:47:15.133757+00:00",
+      "resolved_at": "2026-06-29T03:47:15.133757+00:00",
+      "alert_id": "",
+      "metadata": {}
+    },
+    {
+      "id": "INC-011",
+      "title": "Error patterns in log: connection_timeout, http_5xx",
+      "severity": "warning",
+      "status": "open",
+      "service": "demo-api",
+      "description": "Error patterns in log: connection_timeout, http_5xx",
+      "runbook": "log_scan",
+      "created_at": "2026-06-29T03:47:15.446807+00:00",
+      "updated_at": "2026-06-29T03:47:15.446807+00:00",
+      "resolved_at": null,
+      "alert_id": "ALT-1a4e07db",
+      "metadata": {
+        "alert": {
+          "id": "ALT-1a4e07db",
+          "rule": "log_errors",
+          "severity": "warning",
+          "message": "Error patterns in log: connection_timeout, http_5xx",
+          "service": "demo-api",
+          "fired_at": "2026-06-29T03:47:15.446761+00:00",
+          "metadata": {
+            "patterns": [
+              "connection_timeout",
+              "http_5xx"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "INC-012",
+      "title": "CLI test incident",
+      "severity": "info",
+      "status": "resolved",
+      "service": "",
+      "description": "",
+      "runbook": "",
+      "created_at": "2026-06-29T03:47:41.986088+00:00",
+      "updated_at": "2026-06-29T03:47:42.045368+00:00",
+      "resolved_at": "2026-06-29T03:47:42.045368+00:00",
+      "alert_id": "",
+      "metadata": {}
+    },
+    {
+      "id": "INC-013",
+      "title": "Error patterns in log: connection_timeout, http_5xx",
+      "severity": "warning",
+      "status": "open",
+      "service": "demo-api",
+      "description": "Error patterns in log: connection_timeout, http_5xx",
+      "runbook": "log_scan",
+      "created_at": "2026-06-29T03:47:42.352099+00:00",
+      "updated_at": "2026-06-29T03:47:42.352099+00:00",
+      "resolved_at": null,
+      "alert_id": "ALT-2b764497",
+      "metadata": {
+        "alert": {
+          "id": "ALT-2b764497",
+          "rule": "log_errors",
+          "severity": "warning",
+          "message": "Error patterns in log: connection_timeout, http_5xx",
+          "service": "demo-api",
+          "fired_at": "2026-06-29T03:47:42.352047+00:00",
+          "metadata": {
+            "patterns": [
+              "connection_timeout",
+              "http_5xx"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
