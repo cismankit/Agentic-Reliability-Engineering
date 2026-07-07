@@ -1,3 +1,5 @@
+[![MseeP.ai Security Assessment Badge](https://mseep.net/pr/cismankit-agentic-reliability-engineering-badge.png)](https://mseep.ai/app/cismankit-agentic-reliability-engineering)
+
 # Agentic Reliability Engineering (ARE)
 
 **Reliability through autonomous agent loops with human gates — not traditional SRE runbooks alone.**
